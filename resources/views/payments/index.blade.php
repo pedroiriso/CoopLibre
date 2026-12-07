@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pagos de socios · Coopteba Web')
+@section('title', 'Pagos de socios · CoopLibre')
 @section('module', 'Ingresos · Pagos de socios')
 
 @section('breadcrumbs')

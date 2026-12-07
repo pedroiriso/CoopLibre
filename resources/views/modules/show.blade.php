@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $moduleData['title'].' · Coopteba Web')
+@section('title', $moduleData['title'].' · CoopLibre')
 @section('module', $moduleData['title'])
 
 @section('breadcrumbs')

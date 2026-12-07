@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Socios · Coopteba Web')
+@section('title', 'Socios · CoopLibre')
 
 @section('breadcrumbs')
     <a href="{{ route('dashboard') }}">Inicio</a>

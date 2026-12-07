@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Inicio · Coopteba Web')
+@section('title', 'Inicio · CoopLibre')
 @section('module', 'Resumen operativo')
 
 @section('breadcrumbs')

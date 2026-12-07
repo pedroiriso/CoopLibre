@@ -21,7 +21,7 @@ CoopLibre es una plataforma libre y auditable para la gestión administrativa de
 
 ## Desarrollo local
 
-Requisitos: PHP 8.3 o posterior, Composer, Node.js, npm y una base compatible con Laravel.
+Requisitos: PHP 8.4.1 o posterior, Composer, Node.js, npm y una base compatible con Laravel.
 
 ```bash
 composer install
@@ -33,7 +33,7 @@ npm run build
 php artisan test
 ```
 
-La suite heredada tiene una prueba pendiente de adaptación para la portada cuando se ejecuta con SQLite en memoria. Consultá [PROVENANCE.md](PROVENANCE.md) antes de aportar material derivado de otros sistemas.
+La suite actual contiene 70 pruebas automatizadas. Consultá [PROVENANCE.md](PROVENANCE.md) antes de aportar material derivado de otros sistemas, además de la [arquitectura](docs/ARCHITECTURE.md), la [política de privacidad](docs/PRIVACY.md), las [dependencias de terceros](docs/THIRD_PARTY.md) y la [guía para contribuir](CONTRIBUTING.md).
 
 ## Licencia
 

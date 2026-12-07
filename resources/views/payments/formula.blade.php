@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Fórmula de imputación · Coopteba Web')
+@section('title', 'Fórmula de imputación · CoopLibre')
 @section('module', 'Ingresos · Fórmula de imputación')
 
 @section('breadcrumbs')
