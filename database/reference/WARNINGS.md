@@ -1,0 +1,114 @@
+# Advertencias de conversión
+
+- `ACOPIOS_DESC.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `ACOPIOS_DESC.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `ACOPIOS_DESC.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `ACOPIOS_DESC.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `ASIENTOS.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `ASIENTOS.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `ASIENTOS.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `ASIENTOS.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `CAJA_CHICA.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `CAJA_CHICA.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `CAJA_CHICA.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `CAJA_CHICA.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_ARCA_ELEC.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_ARCA_ELEC.FECHA_VTO: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_ARCA_ELEC.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_ARCA_ELEC.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_ARCA_ELEC.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_BANCO.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_BANCO.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_BANCO.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_BANCO.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_CAJA.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_CAJA.FECHA_VTO: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_CAJA.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_CAJA.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_CAJA.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_COMPRAS.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_COMPRAS.FECHA_CONTABLE: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_COMPRAS.FECHA_VTO: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_COMPRAS.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_COMPRAS.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_COMPRAS.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_VENTAS.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_VENTAS.FECHA_CONTABLE: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_VENTAS.FECHA_VTO: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_VENTAS.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_VENTAS.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `COMPRO_VENTAS.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `CONTRATOS.IMPORTE: normalized empty-string numeric default to 0`
+- `COSTO_FINANCIERO.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `COSTO_FINANCIERO.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `COSTO_FINANCIERO.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `COSTO_FINANCIERO.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `CUENTAS_CAJA.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `CUENTAS_CAJA.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `CUENTAS_CAJA.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `CUENTAS_CONTABLES.CODIGO: quoted character default`
+- `CUENTAS_CONTABLES.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `CUENTAS_CONTABLES.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `CUENTAS_CONTABLES.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `DATORETPER.FECHA_DESDE: normalized Firebird sentinel date 01/01/1800`
+- `DATORETPER.FECHA_HASTA: normalized Firebird sentinel date 01/01/1800`
+- `EJERCICIOS.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `EJERCICIOS.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `EJERCICIOS.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `INDICE_CAC.VALOR: normalized empty-string numeric default to 0`
+- `INTERESES_DEV.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `INTERESES_DEV.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `INTERESES_DEV.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `INTERESES_DEV.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `LIBRODIARIO.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `LIBRODIARIO.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `LIBRODIARIO.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `LIBRODIARIO.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `LOG_PROC.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `LOG_PROC.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `LOG_PROC.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `LOG_PROC.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `MORAS_PADRE.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `MORAS_PADRE.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `MORAS_PADRE.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `OTROS.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `OTROS.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `OTROS.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `PARCELAS_OBRA_TIERRA.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `REF_SALARIO.VALOR: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PALQ: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PINTER: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PBONO: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PCOCHE: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PM1: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PM2: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PM3: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PM4: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PSM1: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PSM2: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PSM3: normalized empty-string numeric default to 0`
+- `REF_SALARIO.PSM4: normalized empty-string numeric default to 0`
+- `REPARACIONES.FECHA_COTIZ: normalized Firebird sentinel date 01/01/1800`
+- `RETPER.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `RUBROS_CC.CODIGO: quoted character default`
+- `RUBROS_CC.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `RUBROS_CC.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `RUBROS_CC.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `SUBDIV.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `T_COMP_BANCO.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `T_COMP_BANCO.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `T_COMP_BANCO.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `T_COMP_CAJA.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `T_COMP_CAJA.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `T_COMP_CAJA.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `T_COMP_EMITIDOS.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `T_COMP_EMITIDOS.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `T_COMP_EMITIDOS.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `T_DEP.SIS_FECHA_ALTA: normalized Firebird sentinel date 01/01/1800`
+- `T_DEP.SIS_FECHA_BAJA: normalized Firebird sentinel date 01/01/1800`
+- `T_DEP.SIS_FECHA_MOD: normalized Firebird sentinel date 01/01/1800`
+- `VALOR_CUOTA.FECHA: normalized Firebird sentinel date 01/01/1800`
+- `VALOR_CUOTA.VALOR: normalized empty-string numeric default to 0`
+- `VALOR_METRO.VALOR: normalized empty-string numeric default to 0`
+- `CUOTAS.IDX_CUOTAS_ID_VTO: duplicate index shape omitted`
+- `VAL_PUROS.IDX_VAL_PUROS_A_ID_CUOTA: duplicate index shape omitted`

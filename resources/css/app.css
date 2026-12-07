@@ -1,0 +1,871 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    --coop-bg: #f3f6f8;
+    --coop-panel: #ffffff;
+    --coop-text: #172f3a;
+    --coop-primary: #155f73;
+    --coop-primary-deep: #0b3f4c;
+    --coop-accent: #159b82;
+    --coop-border: #dce6ea;
+    --coop-muted: #607983;
+    --coop-warning: #b66a17;
+}
+
+.coop-body {
+    margin: 0;
+    font-size: 16px;
+    color: var(--coop-text);
+    background: var(--coop-bg);
+}
+
+.coop-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+}
+
+.coop-sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #0b3f4c 0%, #082f3a 100%);
+    color: #fff;
+    padding: 1.4rem 1.1rem;
+}
+
+.coop-logo {
+    margin: 0;
+    font-size: 1.4rem;
+    letter-spacing: 0.01em;
+}
+
+.coop-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding: 0 0.35rem 1.25rem;
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+
+.coop-brand p {
+    margin: 0.15rem 0 0;
+    color: #b9d4dc;
+    font-size: 13px;
+}
+
+.coop-brand-mark {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 0.75rem;
+    color: #0b3f4c;
+    background: #8ee0cc;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.coop-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.coop-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #d8edf4;
+    text-decoration: none;
+    padding: 0.62rem 0.75rem;
+    border-radius: 0.55rem;
+    font-size: 16px;
+}
+
+.coop-nav-link:hover {
+    background: rgb(255 255 255 / 8%);
+}
+
+.coop-nav-link.is-active {
+    background: #f6fffd;
+    color: #0b4e5c;
+    box-shadow: 0 0.25rem 0.8rem rgb(0 0 0 / 12%);
+}
+
+.coop-nav-group {
+    border-radius: 0.55rem;
+}
+
+.coop-nav-group summary {
+    padding: 0.62rem 0.75rem;
+    color: #eefafd;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 600;
+    list-style: none;
+}
+
+.coop-nav-group summary::after {
+    float: right;
+    content: '⌄';
+    color: #8fc1ce;
+}
+
+.coop-nav-group[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.coop-nav-group .coop-nav-link {
+    margin-left: 0.65rem;
+    padding-left: 1rem;
+    font-size: 15px;
+}
+
+.coop-sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding: 1rem 0.55rem 0;
+    color: #b9d4dc;
+    font-size: 13px;
+}
+
+.coop-online-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #5ee0b7;
+}
+
+.coop-main-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.coop-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.5rem;
+    padding: 0.8rem 1.5rem;
+    background: var(--coop-panel);
+    border-bottom: 1px solid var(--coop-border);
+}
+
+.coop-header-kicker {
+    margin: 0 0 0.15rem;
+    color: var(--coop-muted);
+    font-size: 13px;
+}
+
+.coop-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.coop-user-chip {
+    border: 1px solid var(--coop-border);
+    border-radius: 999px;
+    padding: 0.4rem 0.7rem;
+    background: #f8fbfc;
+    color: #31515d;
+    font-size: 14px;
+}
+
+.coop-readonly-badge {
+    margin: 0;
+    display: inline-block;
+    background: #e8f7f2;
+    color: #0e5d4d;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.coop-breadcrumbs {
+    padding: 0.7rem 1.5rem;
+    font-size: 14px;
+    display: flex;
+    gap: 0.45rem;
+}
+
+.coop-main {
+    width: 100%;
+    max-width: 1520px;
+    padding: 1.25rem 1.5rem 2.5rem;
+    box-sizing: border-box;
+}
+
+.coop-section-title {
+    margin-top: 0;
+}
+
+.coop-section-subtitle {
+    max-width: 760px;
+    margin: 0.35rem 0 0;
+    color: #3e5f6b;
+}
+
+.coop-page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.coop-page-heading .coop-section-title {
+    margin-bottom: 0;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+.coop-eyebrow {
+    margin: 0 0 0.35rem;
+    color: var(--coop-accent);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.coop-cards-grid,
+.coop-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.coop-card {
+    background: var(--coop-panel);
+    border: 1px solid var(--coop-border);
+    border-radius: 0.9rem;
+    padding: 1.1rem;
+    box-shadow: 0 0.25rem 1rem rgb(22 58 70 / 5%);
+}
+
+.coop-card h3 {
+    margin: 0.55rem 0 0.35rem;
+}
+
+.coop-card a {
+    color: var(--coop-primary);
+    font-weight: 700;
+}
+
+.coop-metric {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--coop-primary);
+    font-weight: 700;
+}
+
+.coop-button-link {
+    display: inline-block;
+    background: var(--coop-primary);
+    color: white;
+    text-decoration: none;
+    border: 0;
+    border-radius: 0.45rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.coop-card-icon {
+    display: inline-grid;
+    min-width: 2.2rem;
+    height: 2.2rem;
+    padding: 0 0.35rem;
+    place-items: center;
+    border-radius: 0.65rem;
+    color: var(--coop-primary-deep);
+    background: #dff5f0;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.coop-dashboard-grid,
+.coop-module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.coop-module-grid {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.coop-feature-card p:not(.coop-eyebrow),
+.coop-module-card p {
+    color: var(--coop-muted);
+    line-height: 1.55;
+}
+
+.coop-check-list {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0;
+    list-style: none;
+}
+
+.coop-check-list li::before {
+    margin-right: 0.5rem;
+    color: var(--coop-accent);
+    content: '✓';
+    font-weight: 800;
+}
+
+.coop-text-link {
+    color: var(--coop-primary);
+    font-weight: 700;
+}
+
+.coop-progress-badge,
+.coop-simulation-badge {
+    display: inline-flex;
+    border-radius: 999px;
+    padding: 0.45rem 0.75rem;
+    color: #7a4408;
+    background: #fff2dd;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.coop-simulation-badge {
+    color: #0c6252;
+    background: #dcf7ef;
+}
+
+.coop-muted-action {
+    color: var(--coop-muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.coop-search-form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.coop-search-form label {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.coop-search-form input {
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--coop-border);
+    border-radius: 0.45rem;
+    font-size: 16px;
+}
+
+.coop-search-form select,
+.coop-stacked-form input {
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--coop-border);
+    border-radius: 0.5rem;
+    background: #fff;
+    font-size: 16px;
+}
+
+.coop-table-wrap {
+    overflow-x: auto;
+}
+
+.coop-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--coop-panel);
+}
+
+.coop-table th,
+.coop-table td {
+    border: 1px solid var(--coop-border);
+    padding: 0.6rem;
+    text-align: left;
+    font-size: 14px;
+}
+
+.coop-empty-state {
+    border: 1px dashed var(--coop-border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background: var(--coop-panel);
+}
+
+.coop-status {
+    display: inline-flex;
+    border-radius: 999px;
+    background: #e8f1f5;
+    color: #244e60;
+    padding: 0.2rem 0.55rem;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.coop-definition-list {
+    display: grid;
+    grid-template-columns: minmax(120px, 200px) 1fr;
+    margin: 0;
+    gap: 0.35rem 0.7rem;
+}
+
+.coop-definition-list dt {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.coop-definition-list dd {
+    margin: 0;
+}
+
+.coop-payment-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.coop-payment-search {
+    position: sticky;
+    top: 5.5rem;
+}
+
+.coop-stacked-form {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.coop-stacked-form label {
+    color: #355560;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.coop-result-list {
+    display: grid;
+    gap: 0.45rem;
+    max-height: 560px;
+    margin-top: 1rem;
+    overflow-y: auto;
+}
+
+.coop-result-item {
+    display: grid;
+    gap: 0.2rem;
+    border: 1px solid var(--coop-border);
+    border-radius: 0.65rem;
+    padding: 0.7rem;
+    color: var(--coop-text);
+    text-decoration: none;
+}
+
+.coop-result-item span {
+    color: var(--coop-muted);
+    font-size: 13px;
+}
+
+.coop-result-item:hover,
+.coop-result-item.is-selected {
+    border-color: #70bcae;
+    background: #effbf8;
+}
+
+.coop-payment-workspace {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.coop-payment-empty {
+    display: grid;
+    min-height: 360px;
+    place-items: center;
+    align-content: center;
+    text-align: center;
+}
+
+.coop-payment-empty p {
+    max-width: 480px;
+    color: var(--coop-muted);
+}
+
+.coop-empty-icon {
+    display: grid;
+    width: 4rem;
+    height: 4rem;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--coop-primary);
+    background: #e5f5f7;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.coop-payment-header-card,
+.coop-card-heading,
+.coop-payment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.coop-payment-header-card p:not(.coop-eyebrow),
+.coop-payment-actions p:not(.coop-eyebrow),
+.coop-payment-entry p:not(.coop-eyebrow) {
+    margin: 0;
+    color: var(--coop-muted);
+}
+
+.coop-payment-entry-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(220px, 1fr) auto;
+    align-items: end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.coop-payment-entry-form label {
+    display: grid;
+    gap: 0.4rem;
+    color: #355560;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.coop-payment-entry-form input,
+.coop-payment-entry-form select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--coop-border);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.7rem;
+    background: #fff;
+    font-size: 16px;
+}
+
+.coop-payment-notice,
+.coop-payment-errors {
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+}
+
+.coop-payment-notice {
+    border: 1px solid #79bcae;
+    color: #174d43;
+    background: #effbf8;
+}
+
+.coop-payment-errors {
+    border: 1px solid #e1a5a5;
+    color: #702828;
+    background: #fff3f3;
+}
+
+.coop-payment-errors ul {
+    margin: 0.45rem 0 0;
+}
+
+.coop-test-receipt {
+    border: 2px solid #79bcae;
+}
+
+.coop-receipt-total {
+    color: var(--coop-primary-deep);
+    font-size: 1.6rem;
+}
+
+.coop-installment-filter {
+    display: flex;
+    align-items: end;
+    gap: 0.75rem;
+    margin: 1rem 0;
+    padding: 0.85rem;
+    border: 1px solid var(--coop-border);
+    border-radius: 0.75rem;
+    background: var(--coop-surface-soft);
+}
+
+.coop-installment-filter label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--coop-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.coop-installment-filter input {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--coop-border);
+    border-radius: 0.5rem;
+    background: #fff;
+    font: inherit;
+}
+
+.coop-pagination-compact {
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+}
+
+.coop-simulation-result {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+    border: 1px solid #8acbbb;
+    border-radius: 0.75rem;
+    padding: 0.9rem;
+    background: #effbf8;
+}
+
+.coop-simulation-result div {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.coop-simulation-result span,
+.coop-simulation-result small {
+    color: var(--coop-muted);
+    font-size: 13px;
+}
+
+.coop-simulation-result small {
+    grid-column: 1 / -1;
+}
+
+.coop-payment-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.coop-summary-tile {
+    display: grid;
+    gap: 0.25rem;
+    border: 1px solid var(--coop-border);
+    border-radius: 0.8rem;
+    padding: 0.9rem;
+    background: #fff;
+}
+
+.coop-summary-tile span,
+.coop-summary-tile small {
+    color: var(--coop-muted);
+    font-size: 13px;
+}
+
+.coop-summary-tile strong {
+    font-size: 1.05rem;
+}
+
+.coop-summary-tile.is-highlighted {
+    border-color: #89cabb;
+    background: #effbf8;
+}
+
+.coop-installment-page { display: grid; gap: 1rem; }
+.coop-installment-header, .coop-installment-badges, .coop-related-links { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.coop-installment-header p:last-child { margin-bottom: 0; color: var(--coop-muted); }
+.coop-installment-badges, .coop-related-links { justify-content: flex-start; flex-wrap: wrap; }
+.coop-component-list, .coop-receipt-list { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.coop-component-row, .coop-receipt { border: 1px solid var(--coop-border); border-radius: 0.75rem; padding: 0.85rem; background: #fbfdfe; }
+.coop-component-title { display: grid; gap: 0.15rem; }
+.coop-component-title span, .coop-inline-details p, .coop-technical-line { color: var(--coop-muted); font-size: 13px; }
+.coop-component-values { display: grid; grid-template-columns: repeat(3, minmax(110px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+.coop-component-values span { display: grid; gap: 0.15rem; font-weight: 750; }
+.coop-component-values small { color: var(--coop-muted); font-weight: 500; }
+.coop-progress-track { height: 0.45rem; overflow: hidden; border-radius: 999px; background: #e5edf0; }
+.coop-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--coop-accent); }
+.coop-inline-details, .coop-accounting-details, .coop-advanced-details { margin-top: 0.75rem; }
+.coop-inline-details summary, .coop-accounting-details summary, .coop-advanced-details > summary, .coop-receipt > summary { color: var(--coop-primary); cursor: pointer; font-weight: 750; }
+.coop-receipt > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; }
+.coop-receipt > summary span { display: grid; gap: 0.15rem; }
+.coop-receipt > summary small { color: var(--coop-muted); font-weight: 500; }
+.coop-receipt-body { display: grid; gap: 0.85rem; padding-top: 0.85rem; }
+.coop-receipt-meta { display: grid; grid-template-columns: repeat(4, minmax(100px, 1fr)); gap: 0.75rem; margin: 0; }
+.coop-receipt-meta div { display: grid; gap: 0.15rem; }
+.coop-receipt-meta dt { color: var(--coop-muted); font-size: 12px; }
+.coop-receipt-meta dd { margin: 0; font-weight: 700; }
+.coop-note, .coop-technical-line { margin: 0; }
+.coop-advanced-details > summary { font-size: 1rem; }
+.coop-advanced-details .coop-details-grid { margin-top: 1rem; }
+
+.coop-form-help { color: var(--coop-muted); }
+.coop-success-message, .coop-error-message { border-radius: 0.65rem; padding: 0.8rem 1rem; }
+.coop-success-message { border: 1px solid #89cabb; background: #effbf8; color: #0c6252; }
+.coop-error-message { border: 1px solid #e3a8a8; background: #fff2f2; color: #792626; }
+.coop-error-message ul { margin-bottom: 0; }
+.coop-member-form { display: grid; gap: 1rem; }
+.coop-member-form fieldset { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 0.85rem; margin: 0; border: 1px solid var(--coop-border); border-radius: 0.7rem; padding: 1rem; }
+.coop-member-form legend { padding: 0 0.4rem; color: var(--coop-primary); font-weight: 800; }
+.coop-member-form label { display: grid; gap: 0.35rem; color: #355560; font-size: 14px; font-weight: 700; }
+.coop-member-form input, .coop-member-form select, .coop-member-form textarea { width: 100%; border: 1px solid var(--coop-border); border-radius: 0.5rem; padding: 0.65rem 0.7rem; background: #fff; color: inherit; font: inherit; box-sizing: border-box; }
+.coop-form-wide { grid-column: 1 / -1; }
+
+.coop-action-buttons {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.coop-primary-button,
+.coop-secondary-button {
+    border: 0;
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.85rem;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.coop-primary-button {
+    color: #fff;
+    background: var(--coop-primary);
+}
+
+.coop-secondary-button {
+    color: var(--coop-primary);
+    background: #e8f2f5;
+}
+
+.coop-primary-button:disabled,
+.coop-secondary-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+@media (max-width: 900px) {
+    .coop-installment-header { align-items: flex-start; flex-direction: column; }
+    .coop-component-values, .coop-receipt-meta { grid-template-columns: 1fr 1fr; }
+    .coop-member-form fieldset { grid-template-columns: 1fr; }
+    .coop-form-wide { grid-column: auto; }
+    .coop-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .coop-sidebar {
+        position: static;
+        height: auto;
+        padding: 0.8rem;
+    }
+
+    .coop-brand {
+        margin-bottom: 0.7rem;
+        padding-bottom: 0.7rem;
+    }
+
+    .coop-nav {
+        display: grid;
+        grid-auto-columns: minmax(155px, 1fr);
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        padding-bottom: 0.35rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    .coop-nav-group,
+    .coop-nav > .coop-nav-link {
+        align-self: start;
+    }
+
+    .coop-sidebar-footer {
+        display: none;
+    }
+
+    .coop-header,
+    .coop-page-heading,
+    .coop-payment-header-card,
+    .coop-card-heading,
+    .coop-payment-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .coop-header-actions {
+        flex-wrap: wrap;
+    }
+
+    .coop-payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .coop-payment-search {
+        position: static;
+    }
+
+    .coop-payment-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .coop-payment-entry-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .coop-payment-entry-form .coop-button-link {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .coop-main {
+        padding-right: 0.85rem;
+        padding-left: 0.85rem;
+    }
+
+    .coop-dashboard-grid,
+    .coop-payment-summary,
+    .coop-payment-entry-form,
+    .coop-simulation-result {
+        grid-template-columns: 1fr;
+    }
+
+    .coop-payment-entry-form .coop-button-link,
+    .coop-simulation-result small {
+        grid-column: auto;
+    }
+
+    .coop-readonly-badge {
+        white-space: normal;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #recibo-prueba,
+    #recibo-prueba * {
+        visibility: visible;
+    }
+
+    #recibo-prueba {
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 100%;
+        border: 0;
+    }
+}
