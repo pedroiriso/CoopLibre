@@ -1,0 +1,30 @@
+name: Propuesta / Feature request
+description: Proponé una mejora o caso de uso para cooperativas.
+title: "[Propuesta]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema / Problem
+      description: Explicá la necesidad sin compartir datos reales. / Explain the need without sharing real data.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solución propuesta / Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas / Alternatives
+  - type: checkboxes
+    id: impact
+    attributes:
+      label: Impacto / Impact
+      options:
+        - label: Consideré privacidad y seguridad. / I considered privacy and security.
+        - label: Consideré accesibilidad. / I considered accessibility.
+        - label: Puedo colaborar con la implementación. / I can help implement it.

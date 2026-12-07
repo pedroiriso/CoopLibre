@@ -1,0 +1,39 @@
+name: Reporte de error / Bug report
+description: Informá un problema reproducible sin incluir datos reales ni secretos.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "No publiques datos personales, credenciales ni vulnerabilidades explotables. / Do not publish personal data, credentials, or exploitable vulnerabilities."
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción / Description
+      description: ¿Qué ocurrió y qué esperabas? / What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Pasos para reproducir / Reproduction steps
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión o commit / Version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Entorno / Environment
+      description: PHP, sistema operativo, navegador y base de datos. / PHP, operating system, browser, and database.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Confirmaciones / Confirmations
+      options:
+        - label: Usé solamente datos sintéticos y eliminé secretos. / I used synthetic data only and removed secrets.
+          required: true

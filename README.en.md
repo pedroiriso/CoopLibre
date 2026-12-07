@@ -4,6 +4,8 @@ CoopLibre is a free and auditable administration platform for cooperatives. It r
 
 > Status: initial preparation. Do not use with real data or in production yet.
 
+The current public version is a **development alpha**: it demonstrates architecture and workflows, but still depends on a legacy compatibility contract and does not yet include authentication or a self-contained demo installation. See the [roadmap](ROADMAP.md).
+
 Development requires PHP 8.4.1 or later, Composer, Node.js, and npm.
 
 ## Current scope

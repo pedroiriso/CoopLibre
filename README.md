@@ -4,6 +4,8 @@ CoopLibre es una plataforma libre y auditable para la gestión administrativa de
 
 > Estado: preparación inicial. No usar todavía con datos reales ni en producción.
 
+La versión pública actual es una **alfa de desarrollo**: demuestra arquitectura y flujos, pero todavía depende de un contrato de compatibilidad heredado y no incluye autenticación ni una instalación de demostración autónoma. Consultá la [hoja de ruta](ROADMAP.md).
+
 ## Alcance actual
 
 - Socios y familiares.
