@@ -11,6 +11,13 @@ composer dev
 
 Abrí `http://localhost:8000` y elegí **Recorrido demo**. El comando de preparación crea el archivo SQLite ignorado por Git, ejecuta las migraciones, carga el escenario sintético y compila los recursos del navegador.
 
+La única cuenta publicada es ficticia y funciona exclusivamente sobre la demo:
+
+- Usuario: `demo`
+- Contraseña: `cooplibre-demo`
+
+Una instalación migrada autentica los usuarios activos de `USUARIOS`, conserva sus grupos y acciones y, tras la primera validación de la clave heredada, almacena una copia con hash moderno para los siguientes ingresos web.
+
 Para reconstruir la demo desde cero:
 
 ```bash
@@ -29,4 +36,4 @@ Los nombres, documentos, importes, fechas y referencias fueron inventados para e
 
 ---
 
-The public CoopLibre demo uses SQLite and a small **fully synthetic** dataset. It requires no historical export, external service, or private credential. Run `composer setup`, then `composer dev`, open `http://localhost:8000`, and select **Recorrido demo**. Rebuild it at any time with `php artisan migrate:fresh --seed`.
+The public CoopLibre demo uses SQLite and a small **fully synthetic** dataset. It requires no historical export, external service, or private credential. Run `composer setup`, then `composer dev`, open `http://localhost:8000`, and sign in with the fictional account `demo` / `cooplibre-demo`. Rebuild it at any time with `php artisan migrate:fresh --seed`.

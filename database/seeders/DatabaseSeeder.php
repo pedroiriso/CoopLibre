@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -16,7 +17,14 @@ class DatabaseSeeder extends Seeder
         DB::transaction(function () use ($now): void {
             User::query()->updateOrCreate(
                 ['email' => 'demo@cooplibre.test'],
-                ['name' => 'Administración Demo', 'password' => Hash::make('cooplibre-demo')],
+                [
+                    'name' => 'Administración Demo',
+                    'username' => 'demo',
+                    'password' => Hash::make('cooplibre-demo'),
+                    'legacy_user_id' => null,
+                    'role' => UserRole::Administrator,
+                    'is_demo' => true,
+                ],
             );
 
             $this->upsert('plans', [

@@ -25,6 +25,13 @@ class SyntheticDemoTest extends TestCase
             ->assertSee('Datos 100% sintéticos')
             ->assertSee('Recorrido demo');
 
+        $this->get(route('demo.workflow'))->assertRedirect(route('login'));
+
+        $this->post(route('login.store'), [
+            'username' => 'demo',
+            'password' => 'cooplibre-demo',
+        ])->assertRedirect(route('demo.workflow'));
+
         $this->get(route('demo.workflow'))
             ->assertOk()
             ->assertSee('Del asociado al recibo')

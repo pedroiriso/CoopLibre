@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Auth\LegacyAccessResolver;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class DemoWorkflowController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(Request $request, LegacyAccessResolver $accessResolver): View
     {
         $journeys = DB::table('enrollments as e')
             ->join('members as member', 'member.id', '=', 'e.member_id')
@@ -55,7 +57,13 @@ class DemoWorkflowController extends Controller
             ->get();
 
         $audit = DB::table('audit_events')->orderBy('occurred_at')->get();
+        $access = $request->user()->legacy_user_id === null
+            ? [
+                'groups' => [$request->user()->role->label()],
+                'actions' => $request->user()->role->permissions(),
+            ]
+            : $accessResolver->snapshot((int) $request->user()->legacy_user_id);
 
-        return view('demo.workflow', compact('journeys', 'payment', 'allocations', 'audit'));
+        return view('demo.workflow', compact('journeys', 'payment', 'allocations', 'audit', 'access'));
     }
 }

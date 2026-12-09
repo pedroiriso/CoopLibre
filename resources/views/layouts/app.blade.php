@@ -19,7 +19,7 @@
         </div>
         <nav class="coop-nav">
             <a class="coop-nav-link @if(request()->routeIs('dashboard')) is-active @endif" href="{{ route('dashboard') }}"><span>⌂</span> Inicio</a>
-            <a class="coop-nav-link @if(request()->routeIs('demo.*')) is-active @endif" href="{{ route('demo.workflow') }}"><span>◎</span> Recorrido demo</a>
+            <a class="coop-nav-link @if(request()->routeIs('demo.*')) is-active @endif" href="{{ auth()->check() ? route('demo.workflow') : route('login') }}"><span>◎</span> Recorrido demo</a>
 
             @if ($compatibilityAvailable)
             <details class="coop-nav-group" @if(request()->routeIs(['socios.*', 'planes.*', 'inscripciones.*'])) open @endif>
@@ -55,7 +55,12 @@
             </div>
             <div class="coop-header-actions">
                 <p class="coop-readonly-badge">{{ $compatibilityAvailable ? 'Prototipo sólo lectura · Datos importados' : 'Demo · Datos 100% sintéticos' }}</p>
-                <span class="coop-user-chip">{{ $compatibilityAvailable ? 'Programador' : 'Evaluador' }}</span>
+                @auth
+                    <span class="coop-user-chip">{{ auth()->user()->name }} · {{ auth()->user()->legacy_user_id ? 'Perfil heredado' : auth()->user()->role->label() }}</span>
+                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="coop-header-link">Salir</button></form>
+                @else
+                    <a class="coop-header-link" href="{{ route('login') }}">Ingresar</a>
+                @endauth
             </div>
         </header>
 

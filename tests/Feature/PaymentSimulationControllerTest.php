@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Enums\UserRole;
+use App\Models\User;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -24,6 +26,7 @@ class PaymentSimulationControllerTest extends TestCase
 
         $this->createLegacySchema();
         $this->seedLegacyData();
+        $this->actingAs(User::factory()->make(['role' => UserRole::Administrator]));
     }
 
     public function test_payment_simulation_lists_inscriptions_without_writing_data(): void

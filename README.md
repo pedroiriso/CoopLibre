@@ -15,7 +15,9 @@ composer setup
 composer dev
 ```
 
-Abrí `http://localhost:8000` y elegí **Recorrido demo**. No hace falta configurar MySQL: la preparación crea una base SQLite local, carga datos ficticios y compila el frontend. Más detalles en la [guía de demostración](docs/DEMO.md).
+Abrí `http://localhost:8000` e ingresá con la cuenta ficticia `demo` / `cooplibre-demo`. No hace falta configurar MySQL: la preparación crea una base SQLite local, carga datos ficticios y compila el frontend. Más detalles en la [guía de demostración](docs/DEMO.md).
+
+La autenticación migrada conserva usuarios, grupos y acciones de la base histórica, pero actualiza cada contraseña a hashing moderno después de su primera validación. El diseño y sus límites están documentados en [Autenticación y autorización](docs/AUTHORIZATION.md).
 
 ## Migrar una instalación existente
 

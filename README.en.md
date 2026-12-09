@@ -15,7 +15,9 @@ composer setup
 composer dev
 ```
 
-Open `http://localhost:8000` and select **Recorrido demo**. Setup creates a local SQLite database, loads fictional records, and builds the frontend. See the bilingual [demo guide](docs/DEMO.md).
+Open `http://localhost:8000` and sign in with the fictional account `demo` / `cooplibre-demo`. Setup creates a local SQLite database, loads fictional records, and builds the frontend. See the bilingual [demo guide](docs/DEMO.md).
+
+Migrated authentication preserves the historical users, groups, and actions while upgrading each password to modern hashing after its first successful verification. See the Spanish [authentication and authorization design](docs/AUTHORIZATION.md).
 
 ## Migrating an existing installation
 

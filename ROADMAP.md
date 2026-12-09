@@ -16,8 +16,9 @@ CoopLibre is at an alpha stage. Its architecture, primary prototypes, migrations
 
 ## v0.2 — Circuito operativo mínimo / Minimum operational workflow
 
-- [ ] Autenticación y recuperación de acceso.
-- [ ] Roles iniciales: consulta, administración, cobranzas y auditoría.
+- [x] Autenticación web con transición segura de credenciales heredadas.
+- [x] Autorización por perfiles sintéticos o grupos y acciones migrados.
+- [ ] Recuperación y restablecimiento de acceso.
 - [ ] Circuito socio → inscripción → cuota → pago → recibo.
 - [ ] Auditoría e idempotencia de operaciones financieras.
 - [ ] Validaciones y pruebas de concurrencia/transacciones.

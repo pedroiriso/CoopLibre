@@ -820,7 +820,108 @@
     opacity: 0.55;
 }
 
+.coop-header-link {
+    border: 0;
+    background: none;
+    color: var(--coop-blue);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.coop-login-shell {
+    display: grid;
+    min-height: 65vh;
+    place-items: center;
+}
+
+.coop-login-card {
+    width: min(100%, 560px);
+    padding: 2rem;
+    border: 1px solid var(--coop-border);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 20px 55px rgb(15 49 73 / 10%);
+}
+
+.coop-login-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.coop-login-form label {
+    display: grid;
+    gap: 0.4rem;
+    color: var(--coop-muted);
+    font-weight: 700;
+}
+
+.coop-login-form input {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--coop-border);
+    border-radius: 10px;
+    font: inherit;
+}
+
+.coop-demo-credentials {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 1.4rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: #eef7ff;
+}
+
+.coop-error-message { color: #a42424; }
+
+.coop-access-panel {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(300px, 1.2fr);
+    gap: 1.5rem;
+    margin: 1.4rem 0;
+    padding: 1.2rem;
+    border: 1px solid #bbd8ef;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f5fbff, #fff);
+}
+
+.coop-access-panel dl { margin: 0; }
+.coop-access-panel dt { color: var(--coop-muted); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.coop-access-panel dd { margin: 0.25rem 0 0.8rem; }
+
+.coop-permission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.coop-permission-card {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1rem;
+    border: 1px solid var(--coop-border);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.coop-permission-card .is-allowed,
+.coop-permission-card .is-denied {
+    width: fit-content;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.coop-permission-card .is-allowed { background: #ddf7e8; color: #11613a; }
+.coop-permission-card .is-denied { background: #fbe5e5; color: #8a2020; }
+
 @media (max-width: 900px) {
+    .coop-access-panel, .coop-permission-grid { grid-template-columns: 1fr; }
     .coop-installment-header { align-items: flex-start; flex-direction: column; }
     .coop-component-values, .coop-receipt-meta { grid-template-columns: 1fr 1fr; }
     .coop-member-form fieldset { grid-template-columns: 1fr; }

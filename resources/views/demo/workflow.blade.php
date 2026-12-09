@@ -30,6 +30,39 @@
             <li><strong>5. Recibo</strong><span>Auditoría verificable</span></li>
         </ol>
 
+        <div class="coop-access-panel">
+            <div>
+                <p class="coop-eyebrow">Sesión y autorización</p>
+                <h3>{{ auth()->user()->name }}</h3>
+                <p>{{ auth()->user()->legacy_user_id ? 'Perfil migrado: grupos y acciones leídos desde la base.' : 'Perfil ficticio de demostración.' }}</p>
+            </div>
+            <dl>
+                <dt>Grupos</dt><dd>{{ implode(' · ', $access['groups']) ?: 'Sin grupos activos' }}</dd>
+                <dt>Acciones</dt><dd>{{ implode(' · ', $access['actions']) ?: 'Sin acciones activas' }}</dd>
+            </dl>
+        </div>
+
+        <div class="coop-permission-grid" aria-label="Prueba de permisos por operación">
+            @foreach ([
+                ['members.manage', 'Asociados', 'Simular modificación', 'demo.actions.member'],
+                ['payments.manage', 'Tesorería', 'Simular registración', 'demo.actions.payment'],
+                ['users.manage', 'Seguridad', 'Simular administración', 'demo.actions.users'],
+            ] as [$permission, $area, $label, $route])
+                <article class="coop-permission-card">
+                    <span class="{{ auth()->user()->hasPermission($permission) ? 'is-allowed' : 'is-denied' }}">
+                        {{ auth()->user()->hasPermission($permission) ? 'Permitido' : 'Restringido' }}
+                    </span>
+                    <h3>{{ $area }}</h3>
+                    <code>{{ $permission }}</code>
+                    @if (auth()->user()->hasPermission($permission))
+                        <form method="POST" action="{{ route($route) }}">@csrf<button class="coop-secondary-button">{{ $label }}</button></form>
+                    @else
+                        <button class="coop-secondary-button" disabled>{{ $label }}</button>
+                    @endif
+                </article>
+            @endforeach
+        </div>
+
         <div class="coop-table-wrap">
             <table class="coop-table">
                 <thead><tr><th>Asociado</th><th>Plan / modelo</th><th>Cuotas</th><th>Pagos</th><th>Imputado</th><th>Recibos</th></tr></thead>
@@ -82,6 +115,6 @@
             </article>
         </div>
 
-        <p class="coop-demo-note"><strong>Nota de privacidad:</strong> nombres, documentos, importes y referencias de esta pantalla fueron inventados para la demostración. No representan personas, cooperativas ni operaciones reales.</p>
+        <p class="coop-demo-note"><strong>Nota de privacidad:</strong> nombres, documentos, usuarios, importes y referencias de esta pantalla fueron inventados para la demostración. No representan personas, cooperativas ni operaciones reales.</p>
     </section>
 @endsection
