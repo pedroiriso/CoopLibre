@@ -2,11 +2,20 @@
 
 CoopLibre is a free and auditable administration platform for cooperatives. It reimplements functional requirements from legacy administration systems through new PHP and Laravel code, without distributing executables, decompiled code, or member data.
 
-> Status: initial preparation. Do not use with real data or in production yet.
+> Status: public alpha with a self-contained demo. Do not use with real data or in production yet.
 
-The current public version is a **development alpha**: it demonstrates architecture and workflows, but still depends on a legacy compatibility contract and does not yet include authentication or a self-contained demo installation. See the [roadmap](ROADMAP.md).
+The current public version is a **development alpha** with a reproducible, fully synthetic SQLite demo. It demonstrates the member → enrollment → installment → payment → allocation → receipt → audit journey without historical data. Authentication and production readiness are still pending. See the [roadmap](ROADMAP.md).
 
 Development requires PHP 8.4.1 or later, Composer, Node.js, and npm.
+
+## Try it in two commands
+
+```bash
+composer setup
+composer dev
+```
+
+Open `http://localhost:8000` and select **Recorrido demo**. Setup creates a local SQLite database, loads fictional records, and builds the frontend. See the bilingual [demo guide](docs/DEMO.md).
 
 ## Current scope
 
@@ -25,7 +34,7 @@ Development requires PHP 8.4.1 or later, Composer, Node.js, and npm.
 
 See the Spanish [README](README.md) for setup instructions and [PROVENANCE.md](PROVENANCE.md) before contributing material derived from other systems.
 
-The current suite contains 70 automated tests. See the [architecture](docs/ARCHITECTURE.md), [privacy policy](docs/PRIVACY.md), [third-party dependencies](docs/THIRD_PARTY.md), and [contribution guide](CONTRIBUTING.md).
+See the [architecture](docs/ARCHITECTURE.md), [privacy policy](docs/PRIVACY.md), [third-party dependencies](docs/THIRD_PARTY.md), and [contribution guide](CONTRIBUTING.md).
 
 ## License
 

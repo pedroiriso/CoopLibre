@@ -2,9 +2,20 @@
 
 CoopLibre es una plataforma libre y auditable para la gestión administrativa de cooperativas. El proyecto reimplementa necesidades funcionales de sistemas administrativos heredados mediante código nuevo en PHP y Laravel, sin distribuir ejecutables, código descompilado ni datos de asociados.
 
-> Estado: preparación inicial. No usar todavía con datos reales ni en producción.
+> Estado: alfa pública con demostración autónoma. No usar todavía con datos reales ni en producción.
 
-La versión pública actual es una **alfa de desarrollo**: demuestra arquitectura y flujos, pero todavía depende de un contrato de compatibilidad heredado y no incluye autenticación ni una instalación de demostración autónoma. Consultá la [hoja de ruta](ROADMAP.md).
+La versión pública actual es una **alfa de desarrollo** con una demo SQLite reproducible y completamente sintética. Permite recorrer asociado → adhesión → cuota → pago → imputación → recibo → auditoría sin depender de datos históricos. Todavía no incluye autenticación ni está preparada para producción. Consultá la [hoja de ruta](ROADMAP.md).
+
+## Probalo en dos comandos
+
+Requisitos: PHP 8.4.1 o posterior, Composer, Node.js y npm.
+
+```bash
+composer setup
+composer dev
+```
+
+Abrí `http://localhost:8000` y elegí **Recorrido demo**. No hace falta configurar MySQL: la preparación crea una base SQLite local, carga datos ficticios y compila el frontend. Más detalles en la [guía de demostración](docs/DEMO.md).
 
 ## Alcance actual
 
@@ -21,21 +32,21 @@ La versión pública actual es una **alfa de desarrollo**: demuestra arquitectur
 - Reproducibilidad: migraciones, pruebas e instalación documentadas.
 - Comunidad bilingüe: la documentación principal se mantendrá en español e inglés.
 
-## Desarrollo local
-
-Requisitos: PHP 8.4.1 o posterior, Composer, Node.js, npm y una base compatible con Laravel.
+## Desarrollo local manual
 
 ```bash
 composer install
 cp .env.example .env
+touch database/database.sqlite
 php artisan key:generate
 php artisan migrate
+php artisan db:seed
 npm ci
 npm run build
 php artisan test
 ```
 
-La suite actual contiene 70 pruebas automatizadas. Consultá [PROVENANCE.md](PROVENANCE.md) antes de aportar material derivado de otros sistemas, además de la [arquitectura](docs/ARCHITECTURE.md), la [política de privacidad](docs/PRIVACY.md), las [dependencias de terceros](docs/THIRD_PARTY.md) y la [guía para contribuir](CONTRIBUTING.md).
+Consultá [PROVENANCE.md](PROVENANCE.md) antes de aportar material derivado de otros sistemas, además de la [arquitectura](docs/ARCHITECTURE.md), la [política de privacidad](docs/PRIVACY.md), las [dependencias de terceros](docs/THIRD_PARTY.md) y la [guía para contribuir](CONTRIBUTING.md).
 
 ## Licencia
 

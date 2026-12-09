@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (! Schema::hasTable('SOCIOS')) {
+            return;
+        }
+
         $hasCuil = Schema::hasColumn('SOCIOS', 'CUIL');
         $hasPrefix = Schema::hasColumn('SOCIOS', 'CUIL_PREFIJO');
 

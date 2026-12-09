@@ -7,6 +7,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="coop-body">
+@php($compatibilityAvailable = \Illuminate\Support\Facades\Schema::hasTable('SOCIOS'))
 <div class="coop-layout">
     <aside class="coop-sidebar" aria-label="Navegación principal">
         <div class="coop-brand">
@@ -18,7 +19,9 @@
         </div>
         <nav class="coop-nav">
             <a class="coop-nav-link @if(request()->routeIs('dashboard')) is-active @endif" href="{{ route('dashboard') }}"><span>⌂</span> Inicio</a>
+            <a class="coop-nav-link @if(request()->routeIs('demo.*')) is-active @endif" href="{{ route('demo.workflow') }}"><span>◎</span> Recorrido demo</a>
 
+            @if ($compatibilityAvailable)
             <details class="coop-nav-group" @if(request()->routeIs(['socios.*', 'planes.*', 'inscripciones.*'])) open @endif>
                 <summary>ABM y Socios</summary>
                 <a class="coop-nav-link @if(request()->routeIs('socios.*')) is-active @endif" href="{{ route('socios.index') }}">Socios</a>
@@ -32,6 +35,7 @@
                 <a class="coop-nav-link @if(request()->routeIs('payment-formula.*')) is-active @endif" href="{{ route('payment-formula.show') }}">Fórmula de imputación</a>
                 <a class="coop-nav-link @if(request()->routeIs('cuotas.*')) is-active @endif" href="{{ route('cuotas.index') }}">Cuotas y valores</a>
             </details>
+            @endif
 
             @foreach (['egresos', 'informes', 'utilidades', 'contabilidad', 'transferencias', 'facturacion'] as $module)
                 <a class="coop-nav-link @if(request()->routeIs('modules.show') && request()->route('module') === $module) is-active @endif" href="{{ route('modules.show', $module) }}">{{ ucfirst($module) }}</a>
@@ -39,7 +43,7 @@
         </nav>
         <div class="coop-sidebar-footer">
             <span class="coop-online-dot"></span>
-            Demo local · Sólo lectura
+            {{ $compatibilityAvailable ? 'Adaptador local · Sólo lectura' : 'Demo sintética · Segura' }}
         </div>
     </aside>
 
@@ -50,8 +54,8 @@
                 <strong>@yield('module', 'Panel principal')</strong>
             </div>
             <div class="coop-header-actions">
-                <p class="coop-readonly-badge">Prototipo sólo lectura · Datos importados</p>
-                <span class="coop-user-chip">Programador</span>
+                <p class="coop-readonly-badge">{{ $compatibilityAvailable ? 'Prototipo sólo lectura · Datos importados' : 'Demo · Datos 100% sintéticos' }}</p>
+                <span class="coop-user-chip">{{ $compatibilityAvailable ? 'Programador' : 'Evaluador' }}</span>
             </div>
         </header>
 

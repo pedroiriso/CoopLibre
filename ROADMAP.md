@@ -10,8 +10,8 @@ CoopLibre is at an alpha stage. Its architecture, primary prototypes, migrations
 - [x] Licencia AGPL-3.0-only y declaración de procedencia.
 - [x] Pruebas, estilo, build, auditorías y escaneo de secretos en CI.
 - [x] Documentación inicial bilingüe.
-- [ ] Datos de demostración completamente sintéticos.
-- [ ] Instalación reproducible de un solo paso.
+- [x] Datos de demostración completamente sintéticos.
+- [x] Instalación reproducible mediante `composer setup`.
 - [ ] Capturas de la demo sin información real.
 
 ## v0.2 — Circuito operativo mínimo / Minimum operational workflow
