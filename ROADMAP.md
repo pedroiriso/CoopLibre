@@ -24,7 +24,8 @@ CoopLibre is at an alpha stage. Its architecture, primary prototypes, migrations
 
 ## v0.3 — Migración y adopción / Migration and adoption
 
-- [ ] Adaptador de importación desacoplado del dominio nuevo.
+- [x] Asistente Firebird → esquema de compatibilidad MySQL con simulación y reconciliación por conteos.
+- [ ] Adaptador del esquema de compatibilidad al dominio nuevo.
 - [ ] Validaciones, conciliación y rollback de importaciones.
 - [ ] Guía de migración sin datos ni componentes propietarios.
 - [ ] Accesibilidad y navegación por teclado revisadas.

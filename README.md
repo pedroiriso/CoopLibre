@@ -17,6 +17,10 @@ composer dev
 
 Abrí `http://localhost:8000` y elegí **Recorrido demo**. No hace falta configurar MySQL: la preparación crea una base SQLite local, carga datos ficticios y compila el frontend. Más detalles en la [guía de demostración](docs/DEMO.md).
 
+## Migrar una instalación existente
+
+El comando interactivo `php artisan cooplibre:import-firebird` valida una fuente Firebird de sólo lectura y un destino MySQL sin guardar contraseñas. El modo predeterminado sólo simula y cuenta; la escritura requiere `--execute`. Conserva la codificación histórica `WIN1252` → `utf8mb4`, identificadores, nulos, fechas y decimales, y produce un informe privado de reconciliación. Consultá la [guía de importación](docs/IMPORT_FIREBIRD.md) antes de usarlo.
+
 ## Alcance actual
 
 - Socios y familiares.

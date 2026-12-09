@@ -17,6 +17,10 @@ composer dev
 
 Open `http://localhost:8000` and select **Recorrido demo**. Setup creates a local SQLite database, loads fictional records, and builds the frontend. See the bilingual [demo guide](docs/DEMO.md).
 
+## Migrating an existing installation
+
+The interactive `php artisan cooplibre:import-firebird` command validates a read-only Firebird source and a MySQL destination without storing passwords. It defaults to a dry run; writing requires `--execute`. It preserves the verified `WIN1252` → `utf8mb4` encoding path, identifiers, nulls, dates, and decimals, and writes a private reconciliation report. Read the Spanish [import guide](docs/IMPORT_FIREBIRD.md) before using it.
+
 ## Current scope
 
 - Members and family records.
