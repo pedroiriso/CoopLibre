@@ -9,6 +9,13 @@ class SyntheticDemoTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->withoutVite();
+    }
+
     public function test_public_demo_can_be_seeded_and_opened_without_legacy_data(): void
     {
         $this->seed();
