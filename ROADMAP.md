@@ -12,7 +12,7 @@ CoopLibre is at an alpha stage. Its architecture, primary prototypes, migrations
 - [x] Documentación inicial bilingüe.
 - [x] Datos de demostración completamente sintéticos.
 - [x] Instalación reproducible mediante `composer setup`.
-- [ ] Capturas de la demo sin información real.
+- [x] Capturas de la demo sin información real.
 
 ## v0.2 — Circuito operativo mínimo / Minimum operational workflow
 

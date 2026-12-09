@@ -4,7 +4,18 @@ CoopLibre es una plataforma libre y auditable para la gestión administrativa de
 
 > Estado: alfa pública con demostración autónoma. No usar todavía con datos reales ni en producción.
 
-La versión pública actual es una **alfa de desarrollo** con una demo SQLite reproducible y completamente sintética. Permite recorrer asociado → adhesión → cuota → pago → imputación → recibo → auditoría sin depender de datos históricos. Todavía no incluye autenticación ni está preparada para producción. Consultá la [hoja de ruta](ROADMAP.md).
+La versión pública actual es una **alfa de desarrollo** con una demo SQLite reproducible y completamente sintética. Permite recorrer asociado → adhesión → cuota → pago → imputación → recibo → auditoría con autenticación y permisos verificables, sin depender de datos históricos. Todavía no está preparada para producción. Consultá la [hoja de ruta](ROADMAP.md).
+
+![Recorrido sintético autenticado de CoopLibre](docs/images/workflow-demo.png)
+
+<details>
+<summary>Ver también el acceso y la auditoría de permisos</summary>
+
+![Ingreso con la única cuenta ficticia](docs/images/login-demo.png)
+
+![Operación autorizada registrada en auditoría](docs/images/permission-audit-demo.png)
+
+</details>
 
 ## Probalo en dos comandos
 
@@ -18,6 +29,20 @@ composer dev
 Abrí `http://localhost:8000` e ingresá con la cuenta ficticia `demo` / `cooplibre-demo`. No hace falta configurar MySQL: la preparación crea una base SQLite local, carga datos ficticios y compila el frontend. Más detalles en la [guía de demostración](docs/DEMO.md).
 
 La autenticación migrada conserva usuarios, grupos y acciones de la base histórica, pero actualiza cada contraseña a hashing moderno después de su primera validación. El diseño y sus límites están documentados en [Autenticación y autorización](docs/AUTHORIZATION.md).
+
+## Arquitectura de transición
+
+```mermaid
+flowchart LR
+    F[(Firebird heredado)] -->|sólo lectura| I[Importador reconciliado]
+    I --> C[(MySQL · compatibilidad)]
+    C --> A[Identidad, grupos y acciones]
+    A --> W[CoopLibre web]
+    W --> N[(Dominio nuevo auditable)]
+    D[(SQLite sintético)] --> W
+```
+
+La capa de compatibilidad preserva la información importada; el dominio nuevo mantiene operaciones, recibos, idempotencia y auditoría sin acoplarlos al ejecutable original.
 
 ## Migrar una instalación existente
 

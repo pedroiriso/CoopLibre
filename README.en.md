@@ -4,7 +4,9 @@ CoopLibre is a free and auditable administration platform for cooperatives. It r
 
 > Status: public alpha with a self-contained demo. Do not use with real data or in production yet.
 
-The current public version is a **development alpha** with a reproducible, fully synthetic SQLite demo. It demonstrates the member → enrollment → installment → payment → allocation → receipt → audit journey without historical data. Authentication and production readiness are still pending. See the [roadmap](ROADMAP.md).
+The current public version is a **development alpha** with a reproducible, fully synthetic SQLite demo. It demonstrates the authenticated member → enrollment → installment → payment → allocation → receipt → audit journey without historical data. It is not production-ready yet. See the [roadmap](ROADMAP.md).
+
+![Authenticated synthetic CoopLibre workflow](docs/images/workflow-demo.png)
 
 Development requires PHP 8.4.1 or later, Composer, Node.js, and npm.
 
@@ -18,6 +20,18 @@ composer dev
 Open `http://localhost:8000` and sign in with the fictional account `demo` / `cooplibre-demo`. Setup creates a local SQLite database, loads fictional records, and builds the frontend. See the bilingual [demo guide](docs/DEMO.md).
 
 Migrated authentication preserves the historical users, groups, and actions while upgrading each password to modern hashing after its first successful verification. See the Spanish [authentication and authorization design](docs/AUTHORIZATION.md).
+
+## Transitional architecture
+
+```mermaid
+flowchart LR
+    F[(Legacy Firebird)] -->|read-only| I[Reconciled importer]
+    I --> C[(MySQL compatibility)]
+    C --> A[Identity, groups and actions]
+    A --> W[CoopLibre web]
+    W --> N[(New auditable domain)]
+    D[(Synthetic SQLite)] --> W
+```
 
 ## Migrating an existing installation
 
